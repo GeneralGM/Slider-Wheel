@@ -1,0 +1,92 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #D2D2D2;
+}
+
+:root{
+    --perspective-value: 1150px ;
+    --rotateX-slider: -16deg;
+}
+
+.container{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow:hidden;
+    /* To Acess Make A repeating by "background-repeating" */
+    background-image: -webkit-repeating-linear-gradient(left, transparent 0 100px ,#25283b22 100px 101px , transparent 101px 170px, #25283b22 170px 171px, transparent 171px 271px, #25283b22 271px 272px, transparent 272px 400px);
+}
+
+.container .content{
+    width: 100%;
+    height: 100%;
+    background-image: -webkit-repeating-linear-gradient(top, transparent 0 100px ,#25283b22 100px 101px);
+}
+
+.container::before{
+    content: "";
+    position:absolute;
+    width: 90%;
+    height: 100%;
+    top: 10%;
+    left: calc((100% - 90% ) / 2);
+    background: url(../images/bg.png) no-repeat;
+    background-size: 100%;
+    background-position: top center;
+}
+
+.container .content {
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    position: relative; 
+}
+
+.container .content .slider-wheel{
+    position: absolute;
+    width: 200px;
+    height: 300px;
+    left: calc(50% - 100px);
+    /* 
+     مثلt 
+     transform
+     لكن لمنع حدوث 
+     override 
+     حعلناها معادله 
+    */
+    top: 8%;
+    animation: slider-wheel 20s linear infinite;
+    transform:perspective(var(--perspective-value)) rotateX(var(--rotateX-slider)) ;    
+    transform-style: preserve-3d;
+}
+
+.container .content .dragon{
+    position: absolute;
+    width: 170px;
+    height: 180px;
+    inset: 0 0 0 0;
+    margin: auto;
+    transform:
+    /* خلي بالك الترتيب مهم عشان انت لو غيرتهم هيلفوا حوالين نفس المحور مش هيظهر العجله */
+    rotateY(calc((var(--position) - 1 ) * ( 360deg / 10 ) )) translateZ(480px);
+}
+
+.container .content .slider-wheel img{
+    width: inherit;
+    height: inherit;
+    object-fit: cover;
+}
+
+@keyframes slider-wheel {
+    from{
+        transform: perspective(var(--perspective-value)) rotateX(var(--rotateX-slider)) rotateY(0);
+    }
+    to{
+        transform: perspective(var(--perspective-value)) rotateX(var(--rotateX-slider)) rotateY(360deg);
+    }
+}
